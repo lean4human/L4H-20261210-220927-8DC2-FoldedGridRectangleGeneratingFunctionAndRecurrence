@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-220927-8DC2-FoldedGridRectangleGeneratingFunctionAndRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, consider the rectangular array of unit squares with side lengths\n\n$$r_n=2^{\\lfloor n/2\\rfloor},\\qquad s_n=2^{\\lceil n/2\\rceil}.$$\n\nLet $a(n)$ be the number of grid-aligned rectangular placements in this array. Equivalently, count all pairs of endpoint pairs $((x_0,x_1),(y_0,y_1))$ of integers satisfying\n\n$$0\\le x_0<x_1\\le r_n,\\qquad 0\\le y_0<y_1\\le s_n.$$\n\nPlacements with different endpoints are distinct.\n\nProve both of Colin Barker's conjectures on this count from OEIS A096222.\n\n1. The ordinary generating function is\n\n$$\\sum_{n\\ge 0} a(n)X^n=\\frac{1-3X-9X^2+24X^3}{(1-2X)(1-4X)(1-8X^2)}.$$\n\n2. For every integer $n\\ge 4$, the recurrence is\n\n$$a(n)=6a(n-1)-48a(n-3)+64a(n-4).$$",
+          "title": "Barker’s generating function and recurrence conjectures for folded-grid rectangles (OEIS A096222)",
+          "value": "Connects the number of actual grid rectangles to both coefficient formulas, establishing the generating function at every natural index and the signed recurrence throughout its stated range."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，考虑边长为\n\n$$r_n=2^{\\lfloor n/2\\rfloor},\\qquad s_n=2^{\\lceil n/2\\rceil}$$\n\n的单位正方形矩形网格。设 $a(n)$ 为其中与网格线平行的矩形放置方式的总数，即所有满足\n\n$$0\\le x_0<x_1\\le r_n,\\qquad 0\\le y_0<y_1\\le s_n$$\n\n的整数端点对 $((x_0,x_1),(y_0,y_1))$ 的数量。端点不同的放置方式分别计数。\n\n证明 Colin Barker 在 OEIS A096222 中对该计数提出的两条猜想。\n\n1. 普通生成函数为\n\n$$\\sum_{n\\ge 0} a(n)X^n=\\frac{1-3X-9X^2+24X^3}{(1-2X)(1-4X)(1-8X^2)}.$$\n\n2. 对每个整数 $n\\ge 4$，递推式为\n\n$$a(n)=6a(n-1)-48a(n-3)+64a(n-4).$$",
+          "title": "Barker 关于交替折叠网格矩形计数的生成函数与递推猜想（OEIS A096222）",
+          "value": "将实际网格矩形数量与两条系数公式联系起来，确立覆盖所有自然数指标的生成函数及在指定范围内成立的整数递推式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "OEIS A096222, revision 13, FORMULA, complete Start/End conjecture block attributed to Colin Barker, February 4, 2020. COMMENTS specifies the grid, OFFSET starts at zero.",
+        "path": "README.md",
+        "prior_credit": "Bill Liebeskind submitted A096222 on July 29, 2004. The source already gives the count as the product of two triangular numbers. Colin Barker supplied both conjectures in 2020. The fixed Trureturing dossier also credits Georg Fischer’s jOEIS implementation, Geoff’s LODA implementation, the gfis/OEIS-mat recurrence manifest, and Sidney Cadot’s recurrence catalog for related coefficient generators or recurrence data. Trureturing's fixed FoldedGridRectangleSeries.result proves the two conjectures together for the literal placement count.",
+        "revision": "673823e29413543f13f3360d7158d94ee28280da",
+        "sha256": "fddd23449f3060ff0fbf8e81b069d3085c100d4d2536eb82854103420043228c"
+      },
+      "state": "preparing",
+      "target_digest": "fbcc047b17bb10e5b53810fece3ba489d0819a2218ae0cb528f442fdd4f8497b"
+    }
+  }
 }
