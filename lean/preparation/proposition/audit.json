@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero both side lengths are one. At odd indices the ceiling exponent is one greater than the floor exponent.",
+      "clause": "grid-dimensions",
+      "conclusion": "The two side lengths in the frozen count are the same powers of two as those in the OEIS comments and the manuscript.",
+      "definitions": "Natural division by two gives the floor of half the index. Dividing the successor by two in the naturals gives the ceiling of half the index.",
+      "dependencies": "The dimensions use natural exponentiation, addition and division. The same computed lengths supply the two endpoint ranges in the count.",
+      "hypotheses": "The array is tiled by unit squares. The side lengths are powers of two for every natural index, with no parity or positivity guard on the index.",
+      "nonvacuity": "Both powers of two are positive for every index, so the construction always produces an array with at least one unit square.",
+      "quantifiers": "The grid is defined for each nonnegative integer, represented by an unrestricted natural parameter in the count definition.",
+      "scope_and_credit": "The grid and folding sequence come from the A096222 entry submitted by Bill Liebeskind. Colin Barker proposed the two later identities about that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict inequalities exclude zero width and zero height. Inclusive upper bounds retain the whole array and rectangles that touch the far boundary.",
+      "clause": "rectangle-placements",
+      "conclusion": "Each element of the outer product determines one grid-aligned rectangle placement and every placement determines exactly that pair of endpoint pairs.",
+      "definitions": "The range of a side length plus one contains all grid lines from zero through that length. Each axis filter enforces strict increase within its endpoint pair.",
+      "dependencies": "The endpoint finsets use the two grid lengths in the same definition. Their product cardinality supplies the coefficients of the series and every count in the recurrence.",
+      "hypotheses": "Endpoints are integers within the stated nonnegative inclusive bounds. The use of natural endpoints captures precisely those integers.",
+      "nonvacuity": "On each axis the pair consisting of zero and the full side length is available, giving the full array placement at every index.",
+      "quantifiers": "For each natural index, the count ranges over every pair of increasing grid-line endpoints in each direction and over their full Cartesian product.",
+      "scope_and_credit": "The OEIS examples count the left and right unit rectangles separately and include the full array. That convention is preserved in both conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is included. The unit square at index zero yields one placement, and the quotient has constant coefficient one.",
+      "clause": "generating-function",
+      "conclusion": "The first conjunct gives the quotient with numerator coefficients one, minus three, minus nine and twenty-four in degrees zero through three. Its denominator is the product of the three stated factors.",
+      "definitions": "The series constructor sets every coefficient from the natural count. Multiplication by the inverse of the entire denominator expresses the formal quotient.",
+      "dependencies": "The first conjunct uses the actual endpoint count, its rational cast, and the formal power series inverse. The stated denominator factors determine its constant coefficient.",
+      "hypotheses": "The equality lies in the rational formal power series ring. The denominator has constant coefficient one, which makes its inverse available in that ring.",
+      "nonvacuity": "The coefficient function is fixed by the endpoint count at all degrees, and already its nonzero constant coefficient distinguishes it from the zero series.",
+      "quantifiers": "The formal series assigns the rational image of the placement count at every natural index, starting at zero as specified by the OEIS offset.",
+      "scope_and_credit": "The generating function is Colin Barker’s first formula in the joint conjecture block dated February 4, 2020. The fixed Trureturing result gives a positive proof of both formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index four the referenced natural indices are three, one and zero. The four initial indices are included as coefficients in the generating function.",
+      "clause": "recurrence",
+      "conclusion": "The second conjunct expresses the count as six times the previous term, minus forty-eight times the term three indices earlier, plus sixty-four times the term four indices earlier.",
+      "definitions": "Each term refers to the same placement count. Natural index subtraction selects the preceding indices and the counts are cast to integers before the arithmetic.",
+      "dependencies": "Integer casts preserve the intended signed subtraction. The recurrence uses the same rectangle count definition that supplies the formal series.",
+      "hypotheses": "The sole recurrence guard is that the index is at least four. It makes each shifted natural index coincide with the corresponding nonnegative integer difference.",
+      "nonvacuity": "The guard holds at index four and at arbitrarily large natural indices. The counts are independently determined by the grid placements at every relevant index.",
+      "quantifiers": "For every natural index at least four, Lean asserts the equality. This covers exactly the source’s integers greater than three, with no upper bound.",
+      "scope_and_credit": "The recurrence is the second formula inside Colin Barker’s joint OEIS block. It is asserted as a conjunction with the generating function and both are proved by the fixed result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c96292eab7db4e82dbf378ac7e02b6c0dd8a15844f6919296ef92cd6b4bf4003",
+  "repository": "lean4human/L4H-20261210-220927-8DC2-FoldedGridRectangleGeneratingFunctionAndRecurrence",
+  "reviewer_operation": "site-review-Ab_dz7fuzWPNV5excAk6hzJsqCAolngnuazLXIiWjSA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The pinned revision records the folding array and triangular-product count in its comments, separately positioned rectangles and the full array in its example, and zero as the first index. The complete Start and End block names Colin Barker and contains exactly the generating function and the recurrence for indices greater than three. The frozen manuscript and Lean target retain the endpoint count, its full rational coefficient series, the entire quotient and the signed recurrence at every allowed index, jointly. Bill Liebeskind is credited as sequence submitter and the fixed Trureturing theorem is credited for the later positive proof.",
+  "source_digest": "fddd23449f3060ff0fbf8e81b069d3085c100d4d2536eb82854103420043228c",
+  "target_id": "proposition"
+}

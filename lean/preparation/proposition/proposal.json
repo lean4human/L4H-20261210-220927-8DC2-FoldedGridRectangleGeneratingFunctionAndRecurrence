@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, consider the rectangular array of unit squares with side lengths\n\n$$r_n=2^{\\lfloor n/2\\rfloor},\\qquad s_n=2^{\\lceil n/2\\rceil}.$$",
+      "id": "grid-dimensions",
+      "lean_fragment": "def foldedGridRectangleCount (n : ℕ) : ℕ :=\n  let r := 2 ^ (n / 2)\n  let s := 2 ^ ((n + 1) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the number of grid-aligned rectangular placements in this array. Equivalently, count all pairs of endpoint pairs $((x_0,x_1),(y_0,y_1))$ of integers satisfying\n\n$$0\\le x_0<x_1\\le r_n,\\qquad 0\\le y_0<y_1\\le s_n.$$\n\nPlacements with different endpoints are distinct.",
+      "id": "rectangle-placements",
+      "lean_fragment": "def foldedGridRectangleCount (n : ℕ) : ℕ :=\n  let r := 2 ^ (n / 2)\n  let s := 2 ^ ((n + 1) / 2)\n  ((((range (r + 1)) ×ˢ (range (r + 1))).filter (fun p => p.1 < p.2)) ×ˢ\n    (((range (s + 1)) ×ˢ (range (s + 1))).filter (fun p => p.1 < p.2))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The ordinary generating function is\n\n$$\\sum_{n\\ge 0} a(n)X^n=\\frac{1-3X-9X^2+24X^3}{(1-2X)(1-4X)(1-8X^2)}.$$",
+      "id": "generating-function",
+      "lean_fragment": "noncomputable def foldedGridRectangleSeries : PowerSeries ℚ := mk (fun n => (foldedGridRectangleCount n : ℚ))\n\ndef wishpool_target_prop : Prop :=\n  (foldedGridRectangleSeries = (1 - 3 * X - 9 * X ^ 2 + 24 * X ^ 3) *\n    ((1 - 2 * X) * (1 - 4 * X) * (1 - 8 * X ^ 2))⁻¹) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every integer $n\\ge 4$, the recurrence is\n\n$$a(n)=6a(n-1)-48a(n-3)+64a(n-4).$$",
+      "id": "recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 4 ≤ n → (foldedGridRectangleCount n : ℤ) =\n    6 * (foldedGridRectangleCount (n - 1) : ℤ) - 48 * (foldedGridRectangleCount (n - 3) : ℤ) + 64 * (foldedGridRectangleCount (n - 4) : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-673823e29413543f13f3360d7158d94ee28280da",
+  "reading": {
+    "en": {
+      "contribution": "The proposition connects the placement count to a single rational formal generating function and to an integer recurrence valid from the fourth fold onward. The series includes the unfolded case.",
+      "credit": "Bill Liebeskind submitted the folded-grid sequence to the OEIS in 2004, and the entry records the count as a product of triangular numbers. Colin Barker proposed both identities in 2020. Trureturing provides the formal proof of the joint claim. The dossier also credits Georg Fischer, Geoff, the OEIS-mat recurrence manifest and Sidney Cadot for related coefficient generators or recurrence data.",
+      "motivation": "Alternating folds produce a grid with side lengths given by powers of two. Each rectangle placement comes from choosing two grid lines in each direction. The two conjectures ask how this count varies across all numbers of folds.",
+      "statement": "For each nonnegative integer $n$, consider the rectangular array of unit squares with side lengths\n\n$$r_n=2^{\\lfloor n/2\\rfloor},\\qquad s_n=2^{\\lceil n/2\\rceil}.$$\n\nLet $a(n)$ be the number of grid-aligned rectangular placements in this array. Equivalently, count all pairs of endpoint pairs $((x_0,x_1),(y_0,y_1))$ of integers satisfying\n\n$$0\\le x_0<x_1\\le r_n,\\qquad 0\\le y_0<y_1\\le s_n.$$\n\nPlacements with different endpoints are distinct.\n\nProve both of Colin Barker's conjectures on this count from OEIS A096222.\n\n1. The ordinary generating function is\n\n$$\\sum_{n\\ge 0} a(n)X^n=\\frac{1-3X-9X^2+24X^3}{(1-2X)(1-4X)(1-8X^2)}.$$\n\n2. For every integer $n\\ge 4$, the recurrence is\n\n$$a(n)=6a(n-1)-48a(n-3)+64a(n-4).$$",
+      "title": "Barker’s generating function and recurrence conjectures for folded-grid rectangles (OEIS A096222)"
+    },
+    "zh": {
+      "contribution": "命题将实际的矩形放置数量与一个有理形式生成函数及一条整数递推式联系起来。生成函数包含尚未折叠的情形，递推式从第四次折叠起成立。",
+      "credit": "Bill Liebeskind 于 2004 年向 OEIS 提交了折叠网格数列，条目已记载计数是两个三角数之积。Colin Barker 于 2020 年提出两条恒等式。Trureturing 给出了联合命题的形式化证明。档案还注明了 Georg Fischer、Geoff、OEIS-mat 的递推清单和 Sidney Cadot 在相关系数生成或递推数据方面的贡献。",
+      "motivation": "交替改变折叠方向会得到一个边长为二的幂的矩形网格。沿两个方向各选两条网格线，就确定一个矩形的位置。两条猜想都关心这个计数怎样随折叠次数变化。",
+      "statement": "对每个非负整数 $n$，考虑边长为\n\n$$r_n=2^{\\lfloor n/2\\rfloor},\\qquad s_n=2^{\\lceil n/2\\rceil}$$\n\n的单位正方形矩形网格。设 $a(n)$ 为其中与网格线平行的矩形放置方式的总数，即所有满足\n\n$$0\\le x_0<x_1\\le r_n,\\qquad 0\\le y_0<y_1\\le s_n$$\n\n的整数端点对 $((x_0,x_1),(y_0,y_1))$ 的数量。端点不同的放置方式分别计数。\n\n证明 Colin Barker 在 OEIS A096222 中对该计数提出的两条猜想。\n\n1. 普通生成函数为\n\n$$\\sum_{n\\ge 0} a(n)X^n=\\frac{1-3X-9X^2+24X^3}{(1-2X)(1-4X)(1-8X^2)}.$$\n\n2. 对每个整数 $n\\ge 4$，递推式为\n\n$$a(n)=6a(n-1)-48a(n-3)+64a(n-4).$$",
+      "title": "Barker 关于交替折叠网格矩形计数的生成函数与递推猜想（OEIS A096222）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-220927-8DC2-FoldedGridRectangleGeneratingFunctionAndRecurrence",
+  "review_scope": {
+    "boundary_cases": "The generating function includes index zero, when the grid has one unit square. The recurrence starts at index four and its oldest referenced term then has index zero.",
+    "correspondence": {
+      "conclusion": "The positive target requires both the full rational formal generating function and the guarded signed recurrence on the same count.",
+      "correspondence": "Natural division gives the floor or ceiling exponent as appropriate. The inclusive endpoint ranges and strict filters realize the grid placements, while the two conjuncts mirror the original formulas and their domains.",
+      "definitions": "The count is the cardinality of the product of two finsets of increasing endpoints on the specified grid. The series has those counts as rational coefficients.",
+      "hypotheses": "The fold index is a natural number including zero. The recurrence requires at least four folds. The series is formal over the rationals and the recurrence arithmetic is over the integers.",
+      "reviewer": "site-review-Ab_dz7fuzWPNV5excAk6hzJsqCAolngnuazLXIiWjSA",
+      "scope": "Both formulas in Barker’s single attributed block are covered. The earlier triangular-number expression, modular cyclicity statement and the comparison sequence A000537 lie outside that block.",
+      "source_statement": "OEIS A096222 revision thirteen records both of Colin Barker’s conjectural formulas in the complete February 4, 2020 Start and End block. Its comments, example and offset fix the counted placements and initial index."
+    },
+    "dependencies": "Both conclusions use the same endpoint-count definition. The first uses the formal series constructor and the unit denominator, and the second uses integer casts and guarded natural index shifts.",
+    "domains": "Indices and endpoints are natural numbers, series coefficients are rational numbers, and recurrence values are cast to integers so that the stated subtraction is signed.",
+    "nonvacuity": "Every grid contains the full-array placement because both sides are positive. The formal quotient has an invertible denominator and the recurrence guard holds for an infinite set of indices.",
+    "preparer": "site-publication-673823e29413543f13f3360d7158d94ee28280da",
+    "reviewer": "site-review-Ab_dz7fuzWPNV5excAk6hzJsqCAolngnuazLXIiWjSA",
+    "source_sha256": "fddd23449f3060ff0fbf8e81b069d3085c100d4d2536eb82854103420043228c",
+    "target_digest": "fbcc047b17bb10e5b53810fece3ba489d0819a2218ae0cb528f442fdd4f8497b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A096222, revision 13, FORMULA, complete Start/End conjecture block attributed to Colin Barker, February 4, 2020. COMMENTS specifies the grid, OFFSET starts at zero.",
+    "path": "README.md",
+    "prior_credit": "Bill Liebeskind submitted A096222 on July 29, 2004. The source already gives the count as the product of two triangular numbers. Colin Barker supplied both conjectures in 2020. The fixed Trureturing dossier also credits Georg Fischer’s jOEIS implementation, Geoff’s LODA implementation, the gfis/OEIS-mat recurrence manifest, and Sidney Cadot’s recurrence catalog for related coefficient generators or recurrence data. Trureturing's fixed FoldedGridRectangleSeries.result proves the two conjectures together for the literal placement count.",
+    "revision": "673823e29413543f13f3360d7158d94ee28280da",
+    "sha256": "fddd23449f3060ff0fbf8e81b069d3085c100d4d2536eb82854103420043228c"
+  },
+  "source_digest": "fddd23449f3060ff0fbf8e81b069d3085c100d4d2536eb82854103420043228c",
+  "sources": {
+    "README.md": {
+      "sha256": "fddd23449f3060ff0fbf8e81b069d3085c100d4d2536eb82854103420043228c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Prod\nimport Mathlib.Data.Nat.Choose.Cast\nimport Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Tactic\n\nopen Finset PowerSeries\n\ndef foldedGridRectangleCount (n : ℕ) : ℕ :=\n  let r := 2 ^ (n / 2)\n  let s := 2 ^ ((n + 1) / 2)\n  ((((range (r + 1)) ×ˢ (range (r + 1))).filter (fun p => p.1 < p.2)) ×ˢ\n    (((range (s + 1)) ×ˢ (range (s + 1))).filter (fun p => p.1 < p.2))).card\n\nnoncomputable def foldedGridRectangleSeries : PowerSeries ℚ := mk (fun n => (foldedGridRectangleCount n : ℚ))\n\ndef wishpool_target_prop : Prop :=\n  (foldedGridRectangleSeries = (1 - 3 * X - 9 * X ^ 2 + 24 * X ^ 3) *\n    ((1 - 2 * X) * (1 - 4 * X) * (1 - 8 * X ^ 2))⁻¹) ∧\n  (∀ n : ℕ, 4 ≤ n → (foldedGridRectangleCount n : ℤ) =\n    6 * (foldedGridRectangleCount (n - 1) : ℤ) - 48 * (foldedGridRectangleCount (n - 3) : ℤ) + 64 * (foldedGridRectangleCount (n - 4) : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "fbcc047b17bb10e5b53810fece3ba489d0819a2218ae0cb528f442fdd4f8497b"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "将实际网格矩形数量与两条系数公式联系起来，确立覆盖所有自然数指标的生成函数及在指定范围内成立的整数递推式。"
         }
       },
+      "review": {
+        "boundary_cases": "The generating function includes index zero, when the grid has one unit square. The recurrence starts at index four and its oldest referenced term then has index zero.",
+        "correspondence": {
+          "conclusion": "The positive target requires both the full rational formal generating function and the guarded signed recurrence on the same count.",
+          "correspondence": "Natural division gives the floor or ceiling exponent as appropriate. The inclusive endpoint ranges and strict filters realize the grid placements, while the two conjuncts mirror the original formulas and their domains.",
+          "definitions": "The count is the cardinality of the product of two finsets of increasing endpoints on the specified grid. The series has those counts as rational coefficients.",
+          "hypotheses": "The fold index is a natural number including zero. The recurrence requires at least four folds. The series is formal over the rationals and the recurrence arithmetic is over the integers.",
+          "reviewer": "site-review-Ab_dz7fuzWPNV5excAk6hzJsqCAolngnuazLXIiWjSA",
+          "scope": "Both formulas in Barker’s single attributed block are covered. The earlier triangular-number expression, modular cyclicity statement and the comparison sequence A000537 lie outside that block.",
+          "source_statement": "OEIS A096222 revision thirteen records both of Colin Barker’s conjectural formulas in the complete February 4, 2020 Start and End block. Its comments, example and offset fix the counted placements and initial index."
+        },
+        "dependencies": "Both conclusions use the same endpoint-count definition. The first uses the formal series constructor and the unit denominator, and the second uses integer casts and guarded natural index shifts.",
+        "domains": "Indices and endpoints are natural numbers, series coefficients are rational numbers, and recurrence values are cast to integers so that the stated subtraction is signed.",
+        "evidence": {
+          "audit_sha256": "9ead24f77e844035d3176d349d6a8a504c7e4f4a8025a34111c73820d15ff0b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c96292eab7db4e82dbf378ac7e02b6c0dd8a15844f6919296ef92cd6b4bf4003"
+        },
+        "nonvacuity": "Every grid contains the full-array placement because both sides are positive. The formal quotient has an invertible denominator and the recurrence guard holds for an infinite set of indices.",
+        "preparer": "site-publication-673823e29413543f13f3360d7158d94ee28280da",
+        "reviewer": "site-review-Ab_dz7fuzWPNV5excAk6hzJsqCAolngnuazLXIiWjSA",
+        "source_sha256": "fddd23449f3060ff0fbf8e81b069d3085c100d4d2536eb82854103420043228c",
+        "target_digest": "fbcc047b17bb10e5b53810fece3ba489d0819a2218ae0cb528f442fdd4f8497b"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "673823e29413543f13f3360d7158d94ee28280da",
         "sha256": "fddd23449f3060ff0fbf8e81b069d3085c100d4d2536eb82854103420043228c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fbcc047b17bb10e5b53810fece3ba489d0819a2218ae0cb528f442fdd4f8497b"
     }
   }
